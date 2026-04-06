@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/roleSelectionFragment">
+
+    <fragment
+        android:id="@+id/roleSelectionFragment"
+        android:name="com.example.universityapp.ui.role.RoleSelectionFragment"
+        android:label="Выбор роли">
+        <action
+            android:id="@+id/action_roleSelectionFragment_to_authFragment"
+            app:destination="@id/authFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/authFragment"
+        android:name="com.example.universityapp.ui.auth.AuthFragment"
+        android:label="Авторизация">
+        <argument
+            android:name="role"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+        <action
+            android:id="@+id/action_authFragment_to_profileFragment"
+            app:destination="@id/profileFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.universityapp.ui.profile.ProfileFragment"
+        android:label="Профиль" />
+
+    <fragment
+        android:id="@+id/scheduleFragment"
+        android:name="com.example.universityapp.ui.schedule.ScheduleFragment"
+        android:label="Расписание" />
+
+    <fragment
+        android:id="@+id/newsFragment"
+        android:name="com.example.universityapp.ui.news.NewsFragment"
+        android:label="Новости" />
+
+</navigation>

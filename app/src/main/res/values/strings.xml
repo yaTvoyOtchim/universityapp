@@ -1,0 +1,86 @@
+<resources>
+    <string name="app_name">University App</string>
+
+    <string name="profile_title">Профиль</string>
+    <string name="schedule_title">Расписание</string>
+    <string name="news_title">Новости</string>
+
+    <string name="role_title">Кто вы сегодня?</string>
+    <string name="role_subtitle">Выберите роль и войдите под уже созданной учетной записью.</string>
+    <string name="student_mode">Студент</string>
+    <string name="student_mode_desc">Личный профиль, оценки, расписание и университетские новости.</string>
+    <string name="teacher_mode">Преподаватель</string>
+    <string name="teacher_mode_desc">Группы, студенты, просмотр успеваемости и управление расписанием.</string>
+    <string name="news_editor_mode">Редактор новостей</string>
+    <string name="news_editor_mode_desc">Публикация, редактирование и удаление новостей университета.</string>
+    <string name="open_mode">Открыть</string>
+
+    <string name="auth_eyebrow">Личный кабинет университета</string>
+    <string name="auth_title">Вход в систему</string>
+    <string name="auth_subtitle">Введите email и пароль. Учетные записи студентов, преподавателей и редактора уже добавлены в базу данных.</string>
+    <string name="auth_email_hint">Email</string>
+    <string name="auth_password_hint">Пароль</string>
+    <string name="login_action">Войти</string>
+    <string name="auth_invalid_credentials">Неверный email, пароль или выбранная роль</string>
+
+    <string name="news_screen_title">Новости кампуса</string>
+    <string name="news_screen_subtitle">Объявления, события и важные обновления университета.</string>
+    <string name="schedule_screen_title">Расписание</string>
+    <string name="schedule_screen_subtitle">Пары, аудитории и преподаватели на ближайшие занятия.</string>
+    <string name="schedule_teacher_filter_title">Группа преподавателя</string>
+    <string name="schedule_teacher_filter_subtitle">Переключайтесь между своими группами и управляйте расписанием каждой из них.</string>
+
+    <string name="student_profile_section_title">Успеваемость</string>
+    <string name="student_profile_section_subtitle">Текущие оценки по предметам и быстрый обзор прогресса.</string>
+    <string name="student_avatar_desc">Аватар пользователя</string>
+    <string name="guest_name">Гость</string>
+    <string name="group_template">Группа: %1$s</string>
+
+    <string name="teacher_profile_title">Профиль преподавателя</string>
+    <string name="teacher_profile_subtitle">Выберите учебную группу и просмотрите список студентов.</string>
+    <string name="teacher_groups_label">Учебная группа</string>
+    <string name="teacher_students_title">Студенты группы</string>
+    <string name="teacher_students_subtitle">Нажмите на студента, чтобы открыть просмотр успеваемости.</string>
+    <string name="teacher_profile_groups_template">Закрепленные группы: %1$s</string>
+
+    <string name="editor_profile_title">Редактор новостей</string>
+    <string name="editor_profile_subtitle">У вас есть права на добавление, изменение и удаление публикаций на новостной странице.</string>
+    <string name="editor_profile_permissions_title">Что доступно</string>
+    <string name="editor_profile_permissions_text">Создавайте новости, редактируйте опубликованные материалы и поддерживайте ленту в актуальном состоянии.</string>
+
+    <string name="dialog_add_news_title">Добавить новость</string>
+    <string name="dialog_edit_news_title">Редактировать новость</string>
+    <string name="dialog_add_schedule_title">Добавить пару</string>
+    <string name="dialog_edit_schedule_title">Редактировать пару</string>
+    <string name="dialog_add_grade_title">Добавить оценку</string>
+    <string name="dialog_edit_grade_title">Редактировать оценку</string>
+    <string name="dialog_positive_add">Сохранить</string>
+    <string name="dialog_negative_cancel">Отмена</string>
+    <string name="delete_action">Удалить</string>
+    <string name="edit_action">Изменить</string>
+    <string name="add_news_action">Добавить новость</string>
+    <string name="add_schedule_action">Добавить пару</string>
+    <string name="add_grade_action">Добавить оценку</string>
+    <string name="news_input_title_hint">Заголовок</string>
+    <string name="news_input_content_hint">Содержание новости</string>
+    <string name="schedule_input_subject_hint">Предмет</string>
+    <string name="schedule_input_time_hint">Время</string>
+    <string name="schedule_input_teacher_hint">Преподаватель</string>
+    <string name="schedule_input_room_hint">Аудитория</string>
+    <string name="grade_input_subject_hint">Предмет</string>
+    <string name="grade_input_score_hint">Оценка</string>
+
+    <string name="news_updated_label">Обновлено</string>
+    <string name="schedule_teacher_template">Преподаватель: %1$s</string>
+    <string name="schedule_room_template">Аудитория: %1$s</string>
+    <string name="schedule_group_template">Группа: %1$s</string>
+    <string name="student_item_subtitle">Открыть успеваемость</string>
+
+    <string name="student_grades_dialog_title">Успеваемость</string>
+    <string name="student_grades_dialog_subtitle">Группа: %1$s</string>
+    <string name="no_grades">Оценки пока не добавлены</string>
+    <string name="close_action">Закрыть</string>
+    <string name="schedule_today_tab">Пары сегодня</string>
+    <string name="schedule_subjects_tab">Все предметы</string>
+    <string name="all_subjects_title">Все предметы</string>
+</resources>
