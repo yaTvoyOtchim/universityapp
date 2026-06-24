@@ -3,20 +3,31 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <color name="brand_primary">#1D4ED8</color>
-    <color name="brand_primary_soft">#DDE8FF</color>
-    <color name="brand_secondary">#0F766E</color>
-    <color name="brand_tertiary">#F59E0B</color>
+    <color name="brand_primary">#2F7BFF</color>
+    <color name="brand_primary_soft">#DCEBFF</color>
+    <color name="brand_secondary">#23C8FF</color>
+    <color name="brand_tertiary">#7BF3C8</color>
 
-    <color name="surface_background">#F4F7FB</color>
-    <color name="surface_card">#FFFFFFFF</color>
-    <color name="surface_muted">#EEF3FB</color>
-    <color name="surface_tint">#F1F5FF</color>
+    <color name="surface_background">#EDF4FF</color>
+    <color name="surface_card">#FCFEFF</color>
+    <color name="surface_muted">#F3F8FF</color>
+    <color name="surface_tint">#E2ECFF</color>
+    <color name="surface_deep">#0D1A33</color>
+    <color name="surface_deep_alt">#122446</color>
+    <color name="surface_glow_primary">#B7D8FF</color>
+    <color name="surface_glow_secondary">#BFF4FF</color>
+    <color name="nav_surface_top">#FCFDFF</color>
+    <color name="nav_surface_bottom">#F1F6FF</color>
 
-    <color name="text_primary">#132238</color>
-    <color name="text_secondary">#6D7B91</color>
-    <color name="outline">#D9E1EE</color>
-    <color name="divider">#E8EEF7</color>
+    <color name="text_primary">#0F1F3A</color>
+    <color name="text_secondary">#5E7190</color>
+    <color name="text_on_dark">#F5F9FF</color>
+    <color name="outline">#C8D9F0</color>
+    <color name="divider">#E4ECF9</color>
+    <color name="nav_item_idle">#7A8FAD</color>
+    <color name="nav_item_active">#2F7BFF</color>
+    <color name="nav_item_active_bg">#EAF2FF</color>
+    <color name="nav_stroke">#DCE7F8</color>
 
     <color name="danger">#DC2626</color>
     <color name="success">#16A34A</color>

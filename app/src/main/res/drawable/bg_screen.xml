@@ -1,7 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <gradient
-        android:angle="90"
-        android:endColor="@color/surface_background"
-        android:startColor="@color/surface_tint" />
-</shape>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <gradient
+                android:angle="90"
+                android:endColor="@color/surface_background"
+                android:startColor="@color/surface_tint" />
+        </shape>
+    </item>
+
+    <item
+        android:gravity="top|end"
+        android:right="-72dp"
+        android:top="-72dp">
+        <shape android:shape="oval">
+            <size
+                android:width="240dp"
+                android:height="240dp" />
+            <solid android:color="@color/surface_glow_primary" />
+        </shape>
+    </item>
+
+    <item
+        android:bottom="120dp"
+        android:gravity="bottom|start"
+        android:left="-64dp">
+        <shape android:shape="oval">
+            <size
+                android:width="220dp"
+                android:height="220dp" />
+            <solid android:color="@color/surface_glow_secondary" />
+        </shape>
+    </item>
+</layer-list>

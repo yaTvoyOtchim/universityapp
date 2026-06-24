@@ -16,7 +16,7 @@
         <item name="android:statusBarColor">@color/surface_background</item>
         <item name="android:navigationBarColor">@color/surface_background</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.Universityapp.MaterialAlertDialog</item>
     </style>
 </resources>

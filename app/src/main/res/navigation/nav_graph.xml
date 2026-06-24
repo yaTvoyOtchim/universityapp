@@ -19,9 +19,9 @@
         android:label="Авторизация">
         <argument
             android:name="role"
+            android:defaultValue="@null"
             app:argType="string"
-            app:nullable="true"
-            android:defaultValue="@null" />
+            app:nullable="true" />
         <action
             android:id="@+id/action_authFragment_to_profileFragment"
             app:destination="@id/profileFragment" />
@@ -35,7 +35,25 @@
     <fragment
         android:id="@+id/scheduleFragment"
         android:name="com.example.universityapp.ui.schedule.ScheduleFragment"
-        android:label="Расписание" />
+        android:label="Расписание">
+        <action
+            android:id="@+id/action_scheduleFragment_to_attendanceSessionFragment"
+            app:destination="@id/attendanceSessionFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/attendanceSessionFragment"
+        android:name="com.example.universityapp.ui.attendance.AttendanceSessionFragment"
+        android:label="Посещаемость">
+        <argument
+            android:name="scheduleId"
+            app:argType="integer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/attendanceHistoryFragment"
+        android:name="com.example.universityapp.ui.attendance.AttendanceHistoryFragment"
+        android:label="История посещаемости" />
 
     <fragment
         android:id="@+id/newsFragment"

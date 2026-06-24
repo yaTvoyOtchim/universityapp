@@ -7,20 +7,24 @@ import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import androidx.navigation.navOptions
 import com.example.universityapp.R
-import com.example.universityapp.data.repository.AuthRepository
+import com.example.universityapp.data.session.SessionManager
 import com.example.universityapp.databinding.FragmentAuthBinding
-import com.example.universityapp.model.UserSession
+import kotlinx.coroutines.launch
 
 class AuthFragment : Fragment() {
 
     private var _binding: FragmentAuthBinding? = null
     private val binding get() = _binding!!
     private val args: AuthFragmentArgs by navArgs()
-
-    private val repo = AuthRepository()
+    private val viewModel: AuthViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -41,18 +45,63 @@ class AuthFragment : Fragment() {
                 false
             }
         }
+
+        observeViewModel()
     }
 
     private fun tryLogin() {
-        val email = binding.etEmail.text.toString().trim()
-        val password = binding.etPassword.text.toString()
-        val user = repo.login(email, password, args.role)
+        viewModel.login(
+            email = binding.etEmail.text.toString().trim(),
+            password = binding.etPassword.text.toString(),
+            roleFromSelection = args.role
+        )
+    }
 
-        if (user != null) {
-            UserSession.currentUser = user
-            findNavController().navigate(AuthFragmentDirections.actionAuthFragmentToProfileFragment())
-        } else {
-            Toast.makeText(requireContext(), R.string.auth_invalid_credentials, Toast.LENGTH_SHORT).show()
+    private fun observeViewModel() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    viewModel.uiState.collect { state ->
+                        binding.btnLogin.isEnabled = !state.isLoading
+                        binding.etEmail.isEnabled = !state.isLoading
+                        binding.etPassword.isEnabled = !state.isLoading
+                    }
+                }
+
+                launch {
+                    viewModel.effects.collect { effect ->
+                        when (effect) {
+                            is AuthUiEffect.StartSession -> {
+                                SessionManager.startSession(requireContext(), effect.session)
+                                findNavController().navigate(
+                                    R.id.profileFragment,
+                                    null,
+                                    navOptions {
+                                        popUpTo(R.id.roleSelectionFragment) { inclusive = true }
+                                        launchSingleTop = true
+                                    }
+                                )
+                            }
+
+                            AuthUiEffect.ShowInvalidCredentials -> {
+                                Toast.makeText(
+                                    requireContext(),
+                                    R.string.auth_invalid_credentials,
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+
+                            is AuthUiEffect.ShowMessage -> {
+                                Toast.makeText(
+                                    requireContext(),
+                                    effect.messageRes,
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 

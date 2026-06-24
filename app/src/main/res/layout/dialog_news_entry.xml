@@ -6,6 +6,7 @@
     android:paddingTop="8dp">
 
     <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilNewsTitle"
         style="@style/Widget.Universityapp.TextInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -20,6 +21,7 @@
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilNewsContent"
         style="@style/Widget.Universityapp.TextInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

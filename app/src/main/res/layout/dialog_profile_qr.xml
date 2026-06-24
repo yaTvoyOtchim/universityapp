@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/tvQrDialogDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/profile_qr_dialog_subtitle"
+        android:textAppearance="@style/TextAppearance.Universityapp.Body" />
+
+    <ImageView
+        android:id="@+id/ivQrDialogCode"
+        android:layout_width="280dp"
+        android:layout_height="280dp"
+        android:layout_marginTop="18dp"
+        android:background="@android:color/white"
+        android:contentDescription="@string/profile_qr_content_description"
+        android:padding="12dp" />
+
+    <TextView
+        android:id="@+id/tvQrDialogMeta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.Universityapp.Body" />
+</LinearLayout>

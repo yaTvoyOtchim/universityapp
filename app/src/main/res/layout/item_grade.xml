@@ -4,8 +4,8 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="10dp"
-    app:cardBackgroundColor="@color/surface_muted"
-    app:cardCornerRadius="20dp"
+    app:cardBackgroundColor="@color/surface_card"
+    app:cardCornerRadius="22dp"
     app:cardElevation="0dp"
     app:strokeColor="@color/outline"
     app:strokeWidth="1dp">
@@ -45,7 +45,7 @@
             android:contentDescription="@string/edit_action"
             android:padding="8dp"
             android:src="@android:drawable/ic_menu_edit"
-            android:tint="@color/brand_primary" />
+            app:tint="@color/brand_primary" />
 
         <ImageButton
             android:id="@+id/btnDeleteGrade"
@@ -55,6 +55,6 @@
             android:contentDescription="@string/delete_action"
             android:padding="8dp"
             android:src="@android:drawable/ic_menu_delete"
-            android:tint="@color/danger" />
+            app:tint="@color/danger" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

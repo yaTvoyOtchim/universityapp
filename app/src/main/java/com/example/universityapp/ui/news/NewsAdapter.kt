@@ -11,7 +11,7 @@ import com.example.universityapp.model.News
 
 class NewsAdapter(
     private val list: MutableList<News>,
-    private val canManage: Boolean = false,
+    private var canManage: Boolean = false,
     private val onDelete: ((News) -> Unit)? = null,
     private val onEdit: ((News) -> Unit)? = null
 ) : RecyclerView.Adapter<NewsAdapter.VH>() {
@@ -72,6 +72,12 @@ class NewsAdapter(
     fun setData(newList: List<News>) {
         list.clear()
         list.addAll(newList)
+        notifyDataSetChanged()
+    }
+
+    fun updateCanManage(canManage: Boolean) {
+        if (this.canManage == canManage) return
+        this.canManage = canManage
         notifyDataSetChanged()
     }
 }

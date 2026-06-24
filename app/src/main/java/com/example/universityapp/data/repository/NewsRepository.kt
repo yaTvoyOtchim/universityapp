@@ -1,23 +1,24 @@
 package com.example.universityapp.data.repository
 
+import com.example.universityapp.data.source.DataSourceProvider
+import com.example.universityapp.data.source.NewsDataSource
 import com.example.universityapp.model.News
 
-class NewsRepository {
+class NewsRepository(
+    private val newsDataSource: NewsDataSource = DataSourceProvider.newsDataSource
+) {
 
-    fun getNews(): List<News> = UniversityStore.news.toList()
+    suspend fun getNews(): List<News> = newsDataSource.getNews()
 
-    fun addNews(news: News) {
-        UniversityStore.news.add(0, news)
+    suspend fun addNews(news: News) {
+        newsDataSource.addNews(news)
     }
 
-    fun deleteNews(id: Int) {
-        UniversityStore.news.removeAll { it.id == id }
+    suspend fun deleteNews(id: Int) {
+        newsDataSource.deleteNews(id)
     }
 
-    fun updateNews(updated: News) {
-        val index = UniversityStore.news.indexOfFirst { it.id == updated.id }
-        if (index != -1) {
-            UniversityStore.news[index] = updated
-        }
+    suspend fun updateNews(updated: News) {
+        newsDataSource.updateNews(updated)
     }
 }

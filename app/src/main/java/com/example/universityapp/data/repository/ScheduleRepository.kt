@@ -1,27 +1,28 @@
 package com.example.universityapp.data.repository
 
+import com.example.universityapp.data.source.DataSourceProvider
+import com.example.universityapp.data.source.ScheduleDataSource
 import com.example.universityapp.model.Schedule
 
-class ScheduleRepository {
+class ScheduleRepository(
+    private val scheduleDataSource: ScheduleDataSource = DataSourceProvider.scheduleDataSource
+) {
 
-    fun getForGroup(group: String): List<Schedule> = UniversityStore.schedules.filter { it.group == group }
+    suspend fun getForGroup(group: String): List<Schedule> = scheduleDataSource.getForGroup(group)
 
-    fun getForGroups(groups: List<String>): List<Schedule> = UniversityStore.schedules.filter { it.group in groups }
+    suspend fun getForGroups(groups: List<String>): List<Schedule> = scheduleDataSource.getForGroups(groups)
 
-    fun getAll(): List<Schedule> = UniversityStore.schedules.toList()
+    suspend fun getAll(): List<Schedule> = scheduleDataSource.getAll()
 
-    fun add(item: Schedule) {
-        UniversityStore.schedules.add(0, item)
+    suspend fun add(item: Schedule) {
+        scheduleDataSource.addSchedule(item)
     }
 
-    fun delete(id: Int) {
-        UniversityStore.schedules.removeAll { it.id == id }
+    suspend fun delete(id: Int) {
+        scheduleDataSource.deleteSchedule(id)
     }
 
-    fun update(item: Schedule) {
-        val index = UniversityStore.schedules.indexOfFirst { it.id == item.id }
-        if (index != -1) {
-            UniversityStore.schedules[index] = item
-        }
+    suspend fun update(item: Schedule) {
+        scheduleDataSource.updateSchedule(item)
     }
 }

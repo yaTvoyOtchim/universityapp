@@ -1,25 +1,24 @@
 package com.example.universityapp.data.repository
 
+import com.example.universityapp.data.source.GradesDataSource
+import com.example.universityapp.data.source.DataSourceProvider
 import com.example.universityapp.model.Grade
 
-class GradesRepository {
+class GradesRepository(
+    private val gradesDataSource: GradesDataSource = DataSourceProvider.gradesDataSource
+) {
 
-    fun getGradesForUser(userId: Int): List<Grade> = UniversityStore.gradesByStudentId[userId]?.toList() ?: emptyList()
+    suspend fun getGradesForUser(userId: Int): List<Grade> = gradesDataSource.getGradesForUser(userId)
 
-    fun addGrade(userId: Int, grade: Grade) {
-        val list = UniversityStore.gradesByStudentId.getOrPut(userId) { mutableListOf() }
-        list.add(grade)
+    suspend fun addGrade(userId: Int, grade: Grade) {
+        gradesDataSource.addGrade(userId, grade)
     }
 
-    fun updateGrade(userId: Int, grade: Grade) {
-        val list = UniversityStore.gradesByStudentId[userId] ?: return
-        val index = list.indexOfFirst { it.id == grade.id }
-        if (index != -1) {
-            list[index] = grade
-        }
+    suspend fun updateGrade(userId: Int, grade: Grade) {
+        gradesDataSource.updateGrade(userId, grade)
     }
 
-    fun deleteGrade(userId: Int, gradeId: Int) {
-        UniversityStore.gradesByStudentId[userId]?.removeAll { it.id == gradeId }
+    suspend fun deleteGrade(userId: Int, gradeId: Int) {
+        gradesDataSource.deleteGrade(userId, gradeId)
     }
 }

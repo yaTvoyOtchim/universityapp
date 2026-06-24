@@ -5,22 +5,28 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.universityapp.R
-import com.example.universityapp.data.repository.NewsRepository
 import com.example.universityapp.databinding.FragmentNewsBinding
 import com.example.universityapp.model.News
-import com.example.universityapp.model.UserSession
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.textfield.TextInputLayout
 import java.time.LocalDate
+import kotlinx.coroutines.launch
 
 class NewsFragment : Fragment() {
 
     private var _binding: FragmentNewsBinding? = null
     private val binding get() = _binding!!
-
-    private val repository = NewsRepository()
+    private val viewModel: NewsViewModel by viewModels()
+    private lateinit var newsAdapter: NewsAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -34,42 +40,64 @@ class NewsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         binding.recyclerViewNews.layoutManager = LinearLayoutManager(requireContext())
 
-        val canManageNews = UserSession.currentUser?.role == "news_editor"
-        lateinit var adapter: NewsAdapter
-        adapter = NewsAdapter(
-            list = repository.getNews().toMutableList(),
-            canManage = canManageNews,
-            onDelete = { news ->
-                repository.deleteNews(news.id)
-                adapter.removeNews(news)
-            },
+        newsAdapter = NewsAdapter(
+            list = mutableListOf(),
+            canManage = viewModel.uiState.value.canManageNews,
+            onDelete = { news -> showDeleteNewsConfirmation(news) },
             onEdit = { news ->
                 showNewsDialog(existingNews = news) { updatedNews ->
-                    repository.updateNews(updatedNews)
-                    adapter.updateNews(updatedNews)
+                    viewModel.updateNews(updatedNews)
                 }
             }
         )
-        binding.recyclerViewNews.adapter = adapter
+        binding.recyclerViewNews.adapter = newsAdapter
 
-        binding.fabAddNews.visibility = if (canManageNews) View.VISIBLE else View.GONE
         binding.fabAddNews.setOnClickListener {
             showNewsDialog(existingNews = null) { newNews ->
-                repository.addNews(newNews)
-                adapter.addNews(newNews)
+                viewModel.addNews(newNews)
+            }
+        }
+
+        observeViewModel()
+    }
+
+    private fun observeViewModel() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    viewModel.uiState.collect { state ->
+                        newsAdapter.updateCanManage(state.canManageNews)
+                        newsAdapter.setData(state.newsItems)
+                        binding.fabAddNews.visibility = if (state.canManageNews) View.VISIBLE else View.GONE
+                        binding.tvNewsEmpty.visibility = if (state.newsItems.isEmpty()) View.VISIBLE else View.GONE
+                        binding.recyclerViewNews.visibility = if (state.newsItems.isEmpty()) View.GONE else View.VISIBLE
+                    }
+                }
+
+                launch {
+                    viewModel.effects.collect { effect ->
+                        when (effect) {
+                            is NewsUiEffect.ShowMessage -> {
+                                Toast.makeText(requireContext(), effect.messageRes, Toast.LENGTH_SHORT).show()
+                            }
+                        }
+                    }
+                }
             }
         }
     }
 
     private fun showNewsDialog(existingNews: News?, onSave: (News) -> Unit) {
         val dialogView = layoutInflater.inflate(R.layout.dialog_news_entry, null)
+        val titleLayout = dialogView.findViewById<TextInputLayout>(R.id.tilNewsTitle)
+        val contentLayout = dialogView.findViewById<TextInputLayout>(R.id.tilNewsContent)
         val titleInput = dialogView.findViewById<EditText>(R.id.etTitle)
         val contentInput = dialogView.findViewById<EditText>(R.id.etContent)
 
         titleInput.setText(existingNews?.title.orEmpty())
         contentInput.setText(existingNews?.content.orEmpty())
 
-        MaterialAlertDialogBuilder(requireContext())
+        val dialog = MaterialAlertDialogBuilder(requireContext())
             .setTitle(
                 if (existingNews == null) {
                     R.string.dialog_add_news_title
@@ -78,17 +106,52 @@ class NewsFragment : Fragment() {
                 }
             )
             .setView(dialogView)
-            .setPositiveButton(R.string.dialog_positive_add) { _, _ ->
-                val news = News(
-                    id = existingNews?.id ?: (System.currentTimeMillis() % Int.MAX_VALUE).toInt(),
-                    title = titleInput.text.toString().trim(),
-                    content = contentInput.text.toString().trim(),
-                    date = LocalDate.now().toString()
-                )
-                onSave(news)
-            }
             .setNegativeButton(R.string.dialog_negative_cancel, null)
+            .setPositiveButton(R.string.dialog_positive_add, null)
+            .create()
+
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val title = titleInput.text.toString().trim()
+                val content = contentInput.text.toString().trim()
+                val validation = viewModel.validateNews(title, content)
+                applyNewsValidation(validation, titleLayout, contentLayout)
+
+                if (!validation.isValid) return@setOnClickListener
+
+                onSave(
+                    News(
+                        id = existingNews?.id ?: (System.currentTimeMillis() % Int.MAX_VALUE).toInt(),
+                        title = title,
+                        content = content,
+                        date = LocalDate.now().toString()
+                    )
+                )
+                dialog.dismiss()
+            }
+        }
+
+        dialog.show()
+    }
+
+    private fun showDeleteNewsConfirmation(news: News) {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.delete_news_confirm_title)
+            .setMessage(R.string.delete_news_confirm_message)
+            .setNegativeButton(R.string.dialog_negative_cancel, null)
+            .setPositiveButton(R.string.dialog_delete_confirm) { _, _ ->
+                viewModel.deleteNews(news.id)
+            }
             .show()
+    }
+
+    private fun applyNewsValidation(
+        validation: NewsValidationResult,
+        titleLayout: TextInputLayout,
+        contentLayout: TextInputLayout
+    ) {
+        titleLayout.error = validation.titleErrorRes?.let(::getString)
+        contentLayout.error = validation.contentErrorRes?.let(::getString)
     }
 
     override fun onDestroyView() {

@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "universityapp"
 include(":app")
+include(":backend")
